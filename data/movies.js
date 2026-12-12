@@ -28,6 +28,20 @@
 
 window.ACMovies = [
   {
+    "title": "Chandramukhi",
+    "year": 2005,
+    "watchedDate": "2026-12-12",
+    "language": "Telugu",
+    "format": "2D",
+    "theatre": "S2",
+    "city": "Nellore",
+    "poster": "Chandramukhi_2005.webp",
+    "price": 177,
+    "screen": "1",
+    "seat": "L13",
+    "rerelease": true
+  },
+  {
     "title": "Avengers Endgame: Encore",
     "year": 2026,
     "watchedDate": "2026-09-26",
