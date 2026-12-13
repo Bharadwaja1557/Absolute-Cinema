@@ -80,14 +80,6 @@
     return movie.format && String(movie.format).trim().toUpperCase() !== "2D";
   }
 
-  function tagsMarkup(movie) {
-    var t = "";
-    if (isFmt(movie)) t += '<span class="tag tag--fmt">' + esc(movie.format) + "</span>";
-    if (movie.language) t += '<span class="tag tag--lang">' + esc(movie.language) + "</span>";
-    if (movie.rerelease) t += '<span class="tag tag--rr">Re-release</span>';
-    return t;
-  }
-
   function placeholderInner(movie) {
     return (
       '<div class="ph">' + CLAP +
@@ -103,34 +95,65 @@
     return y ? String(y) : "";
   }
 
-  /* ------------------------- Film card --------------------------- */
+  /* "26 Sep" — the year is already the section heading */
+  function dayMonth(movie) {
+    var p = parseDate(movie.watchedDate);
+    return p ? p.d + " " + (MONTHS[p.mo - 1] || "") : dateLine(movie);
+  }
+
+  /* Archive number: 001 is the first film watched. Counted over the whole
+     archive, so a film keeps its number whatever the filters or sort order. */
+  function numberArchive(movies) {
+    movies.slice().sort(function (a, b) {
+      var ka = a.watchedDate || (a.year + "-12-31");
+      var kb = b.watchedDate || (b.year + "-12-31");
+      return String(ka).localeCompare(String(kb)) ||
+             String(a.title).localeCompare(String(b.title));
+    }).forEach(function (m, i) { m.archiveNo = String(i + 1).padStart(3, "0"); });
+  }
+
+  /* "Re-release · 2005"; the year only when the film predates the screening */
+  function rereleaseLabel(movie) {
+    if (!movie.rerelease) return "";
+    var y = parseInt(movie.year, 10);
+    return "Re-release" + (y && y < watchedYear(movie) ? " · " + y : "");
+  }
+
+  /* ------------------- Film card (ticket stub) -------------------- */
+  function ticketField(label, value) {
+    if (!value) return "";
+    return '<div class="film__field"><span class="film__label">' + label + "</span>" +
+      '<span class="film__value">' + esc(value) + "</span></div>";
+  }
+
   function card(movie, idx) {
-    var tags = tagsMarkup(movie);
     var posterInner;
     if (movie.poster) {
-      var url = esc(posterURL(movie));
       posterInner =
-        '<span class="film__glow" style="background-image:url(\'' + url + '\')"></span>' +
-        '<div class="film__poster">' + tags +
-          '<img src="' + url + '" alt="Poster for ' + esc(movie.title) +
+        '<div class="film__poster">' +
+          '<img src="' + esc(posterURL(movie)) + '" alt="Poster for ' + esc(movie.title) +
             '" loading="lazy" data-title="' + esc(movie.title) +
             '" onerror="ACposterError(this)">' +
-          '<span class="film__view">View ⤢</span>' +
         "</div>";
     } else {
       posterInner =
-        '<div class="film__poster film__poster--empty">' + tags + placeholderInner(movie) + "</div>";
+        '<div class="film__poster film__poster--empty">' + placeholderInner(movie) + "</div>";
     }
-    var dl = dateLine(movie);
     var place = uniqueVenue(movie);
     return (
       '<button class="film reveal" type="button" data-idx="' + idx + '" ' +
         'aria-label="View details for ' + esc(movie.title) + '">' +
         posterInner +
-        '<div class="film__info">' +
+        '<div class="film__stub">' +
+          '<div class="film__top"><span class="film__rr">' + esc(rereleaseLabel(movie)) + "</span>" +
+            '<span class="film__no">' + esc(movie.archiveNo) + "</span></div>" +
           '<h3 class="film__title">' + esc(movie.title) + "</h3>" +
-          (dl ? '<p class="film__date">' + esc(dl) + "</p>" : "") +
-          (place ? '<p class="film__venue">' + PIN + "<span>" + esc(place) + "</span></p>" : "") +
+          (place ? '<p class="film__venue">' + esc(place) + "</p>" : "") +
+          '<div class="film__fields">' +
+            ticketField("Date", dayMonth(movie)) +
+            ticketField("Language", movie.language) +
+            ticketField("Format", movie.format) +
+          "</div>" +
         "</div>" +
       "</button>"
     );
@@ -475,11 +498,8 @@
   window.ACfallback = function (img) {
     var poster = img.closest(".film__poster") || img.parentNode;
     var title = img.getAttribute("data-title") || "";
-    var tags = poster.querySelectorAll(".tag");
-    var tagHTML = "";
-    tags.forEach(function (t) { tagHTML += t.outerHTML; });
     poster.classList.add("film__poster--empty");
-    poster.innerHTML = tagHTML +
+    poster.innerHTML =
       '<div class="ph">' + CLAP +
         '<span class="ph__title">' + esc(title) + "</span>" +
         '<span class="ph__mark">Absolute Cinema</span>' +
@@ -508,6 +528,7 @@
         console.warn("Absolute Cinema: \"" + (m.title || "unknown") + "\" is missing required field: theatre");
     });
 
+    numberArchive(movies);
     buildHero(movies);
     buildFilters(movies);
     apply();

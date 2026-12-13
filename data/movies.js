@@ -7,17 +7,17 @@
 //   title       (required) — film title
 //   watchedDate (required) — "YYYY-MM-DD"; drives order & grouping
 //   year        (required) — film's release year (used for the poster filename)
-//   language    (required) — shown as the tag on the poster; also the release tag
+//   language    (required) — shown on the ticket; also the release tag
 //   poster      (required) — release asset FILENAME only, no folder, no parentheses,
 //                            e.g. "Ant_Man_and_the_Wasp_Quantumania_2023.webp".
 //                            The site builds the URL from language + filename:
 //                            language "English" + "Ant_Man_..._2023.webp"
 //                              -> .../releases/download/english/Ant_Man_..._2023.webp
 //                            (A full http(s) URL is also accepted and used as-is.)
-//   format      (required) — "2D" / "IMAX" / "3D" / "4DX"; only IMAX/3D/4DX show a chip
+//   format      (required) — "2D" / "IMAX" / "3D" / "4DX"; shown on the ticket
 //   theatre     (required) — hall/theatre name (shown under the title)
 //   city        (required) — appended after the theatre
-//   rerelease   optional   — true shows a "Re-release" pill
+//   rerelease   optional   — true prints "Re-release" at the top of the ticket
 //   price       optional   — ticket price in rupees, e.g. 187.70; also feeds
 //                            "Total spent" / "Average ticket" in the statistics
 //   screen      optional   — "2" renders as "Screen 2"; "Audi 2" prints as written
