@@ -70,7 +70,8 @@ window.ACMovies = [
     "price": 177,
     "screen": "1",
     "seat": "L13",
-    "rerelease": true
+    "rerelease": true,
+    "crew": ["Me", "Usha", "Yashwanth"]
   },
   {
     "title": "Avengers Endgame: Encore",
