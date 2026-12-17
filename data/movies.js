@@ -23,6 +23,8 @@
 //   screen      optional   — "2" renders as "Screen 2"; "Audi 2" prints as written
 //   seat        optional   — seat number, e.g. "F9"; shown beside the screen
 //   note        optional   — a line about the screening; searchable
+//   crew        optional   — everyone who went, as a list, e.g. ["Me", "Dinesh"];
+//                            shown in the film's details; searchable by name
 //
 // NOTE: Tweak any watchedDate and the order updates itself.
 
@@ -38,7 +40,8 @@ window.ACMovies = [
     "poster": "Dune_Part_Three_2026.webp",
     "price": 328.04,
     "screen": "1",
-    "seat": "Q2"
+    "seat": "Q2",
+    "crew": ["Me", "Dinesh", "Chidam"]
   },
   {
     "title": "Avengers: Doomsday",
@@ -53,6 +56,7 @@ window.ACMovies = [
     "screen": "2",
     "seat": "G15",
     "note": "MS INFINITY VISION",
+    "crew": ["Me", "Dinesh", "Chidam", "Karthika", "Uma"]
   },
   {
     "title": "Chandramukhi",

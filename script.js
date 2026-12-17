@@ -164,6 +164,14 @@
     return [theatre, movie.city].filter(Boolean).join(", ");
   }
 
+  /* "crew" is a list of names; a single "A, B" string is accepted too */
+  function crewList(movie) {
+    var c = movie.crew;
+    if (!c) return [];
+    if (!Array.isArray(c)) c = String(c).split(",");
+    return c.map(function (n) { return String(n).trim(); }).filter(Boolean);
+  }
+
   /* ----------------------- Gallery render ------------------------ */
   function renderGallery(list) {
     var mount = $("#gallery");
@@ -380,6 +388,8 @@
     facts += factRow("Watched", esc(formatDateLong(movie.watchedDate)));
     var place = uniqueVenue(movie);
     if (place) facts += factRow("Theatre", PIN.replace('class="pin"', 'class="modal__pin"') + "<span>" + esc(place) + "</span>");
+    var crew = crewList(movie);
+    if (crew.length) facts += factRow("Crew", esc(crew.join(", ")));
     if (movie.language) facts += factRow("Language", esc(movie.language));
     if (movie.year) facts += factRow("Released", esc(String(movie.year)));
     var bits = [];
@@ -424,7 +434,7 @@
       if (q) {
         var hay = (m.title || "") + " " + (m.language || "") + " " +
                   (m.theatre || m.theater || "") + " " + (m.city || "") + " " +
-                  String(watchedYear(m));
+                  crewList(m).join(" ") + " " + String(watchedYear(m));
         if (hay.toLowerCase().indexOf(q) === -1) return false;
       }
       return true;
