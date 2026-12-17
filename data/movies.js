@@ -28,6 +28,33 @@
 
 window.ACMovies = [
   {
+    "title": "Dune: Part Three",
+    "year": 2026,
+    "watchedDate": "2026-12-18",
+    "language": "English",
+    "format": "2D",
+    "theatre": "ALLU Cinemas",
+    "city": "Hyderabad",
+    "poster": "Dune_Part_Three_2026.webp",
+    "price": 328.04,
+    "screen": "1",
+    "seat": "Q2"
+  },
+  {
+    "title": "Avengers: Doomsday",
+    "year": 2026,
+    "watchedDate": "2026-12-17",
+    "language": "English",
+    "format": "2D",
+    "theatre": "Cinepolis Lulu Mall",
+    "city": "Hyderabad",
+    "poster": "Avengers_Doomsday_2026.webp",
+    "price": 328,
+    "screen": "2",
+    "seat": "G15",
+    "note": "MS INFINITY VISION",
+  },
+  {
     "title": "Chandramukhi",
     "year": 2005,
     "watchedDate": "2026-12-12",

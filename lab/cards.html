@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card lab — Absolute Cinema</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Same tokens as the live site (style.css), so only the card changes. */
+    :root {
+      --bg: #090807;
+      --ink: #f1eadb;
+      --ink-2: #b7ae9d;
+      --ink-3: #6e675c;
+      --gold: #e6b860;
+      --gold-hi: #f8d699;
+      --gold-dim: #927339;
+      --line: rgba(241, 234, 219, 0.10);
+      --maxw: 1320px;
+      --gutter: clamp(1.2rem, 4vw, 2.5rem);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --mono: "Space Mono", ui-monospace, monospace;
+      --serif: "Fraunces", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink-2);
+      font: 16px/1.6 "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    .eyebrow {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--gold); margin: 0 0 0.9rem;
+    }
+
+    /* ------------------------------ lab chrome ------------------------------ */
+    .lab-head { max-width: var(--maxw); margin: 0 auto; padding: 4rem var(--gutter) 1.6rem; }
+    .lab-head h1 {
+      font-family: var(--serif); font-weight: 600; color: var(--ink);
+      font-size: clamp(2.4rem, 6vw, 4rem); line-height: 0.95; letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+    .lab-head p { max-width: 62ch; margin: 0; }
+
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 8, 7, 0.88);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .bar__inner {
+      max-width: var(--maxw); margin: 0 auto; padding: 0.7rem var(--gutter);
+      display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; align-items: center; justify-content: space-between;
+    }
+    .jump { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .jump a {
+      display: inline-flex; gap: 0.45rem; align-items: baseline;
+      padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--ink-2); text-decoration: none; font-size: 0.8rem;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .jump a b { font-family: var(--serif); font-weight: 600; color: var(--gold); }
+    .jump a:hover { border-color: var(--gold-dim); color: var(--ink); }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .seg button {
+      background: none; border: 0; border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer;
+      font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3); transition: color 0.15s, background-color 0.15s;
+    }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    .variant {
+      max-width: var(--maxw); margin: 0 auto;
+      padding: 4rem var(--gutter) 1.5rem; scroll-margin-top: 3.5rem;
+    }
+    .variant + .variant { border-top: 1px solid var(--line); }
+    .variant__head { display: flex; gap: 1.2rem; align-items: flex-start; margin-bottom: 2.4rem; }
+    .variant__letter {
+      font-family: var(--serif); font-weight: 600; font-size: 3.6rem; line-height: 0.78; color: var(--gold);
+    }
+    .variant__head h2 {
+      font-family: var(--serif); font-weight: 500; color: var(--ink);
+      font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.35rem;
+    }
+    .variant__head p { margin: 0; max-width: 66ch; font-size: 0.92rem; }
+
+    .yg { margin-bottom: 2.8rem; }
+    .yg__head {
+      display: flex; align-items: flex-end; gap: 1rem;
+      margin-bottom: 1.3rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line);
+    }
+    .yg__num {
+      font-family: var(--serif); font-weight: 600; color: var(--ink);
+      font-size: 2.1rem; line-height: 0.85; letter-spacing: -0.03em;
+    }
+    .yg__count {
+      margin-left: auto; padding-bottom: 0.2rem;
+      font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+    }
+
+    .grid {
+      display: grid; gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+    }
+    .grid--wide {
+      grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr));
+      gap: 0 2.6rem; border-bottom: 1px solid var(--line);
+    }
+
+    /* ------------------------------ shared atoms ------------------------------ */
+    .c {
+      --pw: 104px;
+      position: relative; display: grid; width: 100%;
+      text-align: left; font: inherit; color: inherit;
+      border: 0; background: none; padding: 0; cursor: pointer;
+    }
+    .poster {
+      position: relative; display: block; width: var(--pw); aspect-ratio: 2 / 3; overflow: hidden;
+      background: linear-gradient(155deg, #241d14, #100d09);
+    }
+    .poster img { width: 100%; height: 100%; object-fit: cover; }
+    .poster.is-missing {
+      display: grid; place-items: center; padding: 0.6rem; text-align: center;
+      font-family: var(--serif); font-style: italic; font-size: 0.78rem; line-height: 1.2; color: var(--ink-3);
+    }
+    .body { display: flex; flex-direction: column; min-width: 0; }
+    .title { display: block; font-family: var(--serif); font-weight: 500; color: var(--ink); letter-spacing: -0.01em; line-height: 1.15; }
+    .one-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .venue { display: flex; align-items: center; gap: 0.35rem; min-width: 0; }
+    .venue span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pin { width: 11px; height: 11px; flex: none; fill: none; stroke: var(--gold-dim); stroke-width: 1.6; stroke-linejoin: round; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .chip {
+      font-family: var(--mono); font-size: 0.57rem; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.26rem 0.48rem; border-radius: 6px;
+      border: 1px solid rgba(241, 234, 219, 0.16); color: var(--ink-2);
+    }
+    .chip--gold { border-color: rgba(230, 184, 96, 0.5); background: rgba(230, 184, 96, 0.08); color: var(--gold-hi); }
+
+    /* ================================ A · Panel ================================ */
+    .ca {
+      grid-template-columns: var(--pw) 1fr; gap: 1.05rem; padding: 0.7rem;
+      border: 1px solid var(--line); border-radius: 14px;
+      background: linear-gradient(180deg, #15110c, #100d0a);
+      transition: border-color 0.2s, transform 0.35s var(--ease);
+    }
+    .ca:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+    .ca .poster { border-radius: 8px; }
+    .ca .body { padding: 0.2rem 0.1rem 0.1rem 0; }
+    .ca__date { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .ca .title { font-size: 1.2rem; margin: 0.35rem 0 0.4rem; }
+    .ca .venue { font-size: 0.8rem; color: var(--ink-3); }
+    .ca .chips { margin-top: auto; padding-top: 0.8rem; }
+
+    /* ============================= B · Ticket stub ============================= */
+    .tk {
+      --pad: 0.7rem; --gap: 1.5rem; --r: 9px;
+      --x: calc(var(--pad) + var(--pw) + var(--gap) / 2);
+      grid-template-columns: var(--pw) 1fr; gap: var(--gap); padding: var(--pad);
+      background: #17130e; border-radius: 10px;
+      -webkit-mask:
+        radial-gradient(circle var(--r) at var(--x) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--r) at var(--x) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+              mask:
+        radial-gradient(circle var(--r) at var(--x) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--r) at var(--x) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+      transition: background-color 0.2s;
+    }
+    .tk::after {
+      content: ""; position: absolute; left: var(--x); top: calc(var(--r) + 5px); bottom: calc(var(--r) + 5px);
+      border-left: 1.5px dashed rgba(230, 184, 96, 0.3); transform: translateX(-0.75px);
+    }
+    .tk:hover { background: #1f1912; }
+    .tk .poster { border-radius: 4px; }
+    .tk .body { padding: 0.15rem 0.25rem 0.05rem 0; }
+    .tk__top {
+      display: flex; justify-content: space-between; gap: 0.8rem;
+      font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3);
+    }
+    .tk__top .rr { color: var(--gold); }
+    .tk .title { font-size: 1.16rem; margin: 0.45rem 0 0.2rem; }
+    .tk__venue { font-size: 0.78rem; color: var(--ink-3); }
+    .tk__grid {
+      margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 0.5rem 1.4rem;
+    }
+    .tk__f { display: flex; flex-direction: column; min-width: 0; }
+    .tk__k { font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
+    .tk__v { font-family: var(--mono); font-size: 0.74rem; color: var(--ink); white-space: nowrap; }
+    .tk .spacer { display: block; height: 0.7rem; }
+
+    /* ============================= C · Poster wash ============================= */
+    .wa {
+      --pw: 108px;
+      grid-template-columns: var(--pw) 1fr; gap: 1.1rem; padding: 0.75rem;
+      border-radius: 16px; overflow: hidden; isolation: isolate;
+      background: #120f0b; border: 1px solid rgba(241, 234, 219, 0.07);
+    }
+    .wa__bg {
+      position: absolute; inset: -30%; z-index: -2;
+      background-size: cover; background-position: center;
+      filter: blur(36px) saturate(1.6); opacity: 0.7;
+      transition: opacity 0.3s var(--ease);
+    }
+    .wa::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(9, 8, 7, 0.2) 0%, rgba(9, 8, 7, 0.55) 38%, rgba(9, 8, 7, 0.7) 100%);
+    }
+    .wa:hover .wa__bg { opacity: 0.95; }
+    .wa .poster { border-radius: 8px; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.85); }
+    .wa .body { padding: 0.1rem 0; }
+    .wa .title { font-size: 1.3rem; color: #fff; margin: auto 0 0.35rem; padding-top: 0.8rem; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+    .wa__date { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.8); }
+    .wa .venue { font-size: 0.8rem; color: rgba(255, 255, 255, 0.64); margin-top: 0.1rem; }
+    .wa .pin { stroke: rgba(255, 255, 255, 0.55); }
+    .wa .chip {
+      border-color: rgba(255, 255, 255, 0.22); color: rgba(255, 255, 255, 0.9);
+      background: rgba(0, 0, 0, 0.25); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+
+    /* ================================ D · Ledger =============================== */
+    .lg { --pw: 92px; grid-template-columns: var(--pw) 1fr; gap: 1.35rem; padding: 1.3rem 0; border-top: 1px solid var(--line); }
+    .lg .poster { border-radius: 3px; }
+    .lg__kicker {
+      display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; align-items: baseline;
+      font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
+    }
+    .lg__n { color: var(--gold); }
+    .lg .title { font-style: italic; font-weight: 400; font-size: 1.7rem; line-height: 1.06; margin: 0.4rem 0 0.45rem; transition: color 0.15s; }
+    .lg:hover .title { color: var(--gold-hi); }
+    .lg__venue { font-size: 0.88rem; color: var(--ink-2); }
+    .lg__facts {
+      margin-top: 0.55rem;
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+    }
+    .lg__facts .sep { color: var(--gold-dim); margin: 0 0.15rem; }
+    .lg__facts .nw { white-space: nowrap; }
+    .lg__note {
+      margin-top: 0.7rem; padding-left: 0.7rem; border-left: 2px solid var(--gold-dim);
+      font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2);
+    }
+
+    /* ============================== E · Film strip ============================== */
+    .fs {
+      --pw: 100px;
+      --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Crect x='5' y='3.5' width='8' height='7' rx='1.6' fill='%23090807'/%3E%3C/svg%3E");
+      display: block; padding: 14px 0; border-radius: 3px; background: #1c150d;
+      transition: background-color 0.2s;
+    }
+    .fs::before, .fs::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 14px;
+      background: var(--holes) repeat-x 6px center / 18px 14px;
+    }
+    .fs::before { top: 0; }
+    .fs::after { bottom: 0; }
+    .fs:hover { background: #271d11; }
+    .fs__frame {
+      display: grid; grid-template-columns: var(--pw) 1fr; gap: 1rem;
+      padding: 0.6rem 0.75rem; background: #0e0b08;
+    }
+    .fs .poster { border-radius: 2px; }
+    .fs__edge {
+      font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.24em; text-transform: uppercase; color: #c98a3a;
+    }
+    .fs .title { font-size: 1.16rem; margin: 0.4rem 0 0.15rem; }
+    .fs__date { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em; color: var(--ink-3); }
+    .fs .venue { font-size: 0.78rem; color: var(--ink-3); margin-top: 0.15rem; }
+    .fs .chips { margin-top: auto; padding-top: 0.7rem; }
+
+    /* ------------------------------ phones ------------------------------ */
+    @media (max-width: 480px) {
+      .bar__inner { gap: 0.5rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+      .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
+      .jump::-webkit-scrollbar { display: none; }
+      .jump a { flex: none; }
+      .c { --pw: 88px; }
+      .wa { --pw: 92px; }
+      .lg { --pw: 80px; gap: 1rem; }
+      .ca .title, .tk .title, .fs .title { font-size: 1.06rem; }
+      .wa .title { font-size: 1.14rem; }
+      .lg .title { font-size: 1.4rem; }
+      .tk { --gap: 1.2rem; }
+      .tk__grid { gap: 0.45rem 1rem; }
+      .variant__letter { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="lab-head">
+    <p class="eyebrow">Absolute Cinema · card lab</p>
+    <h1>Landscape cards</h1>
+    <p>Five takes on a card with the poster on the left and the details on the right. Each one uses the live
+      site's colours, type and posters, and only the card changes. Hover a card to see its hover state.</p>
+  </header>
+
+  <div class="bar">
+    <div class="bar__inner">
+      <nav class="jump" id="jump" aria-label="Jump to a design"></nav>
+      <div class="seg" role="group" aria-label="Films shown">
+        <button type="button" data-set="sample" aria-pressed="true">Sample · 6</button>
+        <button type="button" data-set="all" aria-pressed="false" id="all-btn">Whole archive</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="variants"></main>
+
+  <script src="../data/movies.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var ALL = Array.isArray(window.ACMovies) ? window.ACMovies : [];
+
+    /* --- same poster rule as script.js --- */
+    var BASE = "https://github.com/Bharadwaja1557/Absolute-Cinema/releases/download";
+    function posterURL(m) {
+      var p = m && m.poster;
+      if (!p) return "";
+      if (/^https?:\/\//i.test(p)) return p;
+      var file = p.replace(/^.*\//, "").replace(/[()]/g, "");
+      var tag = String(m.language || "").trim().toLowerCase();
+      return tag ? BASE + "/" + tag + "/" + encodeURIComponent(file) : file;
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    function pd(s) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+      return m ? { y: +m[1], mo: +m[2], d: +m[3] } : null;
+    }
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    function dShort(s) { var p = pd(s); return p ? p.d + " " + MON[p.mo - 1] + " " + p.y : ""; }
+    function dDots(s) { var p = pd(s); return p ? two(p.d) + "." + two(p.mo) + "." + String(p.y).slice(2) : "—"; }
+    function dLong(s) {
+      var p = pd(s); if (!p) return "";
+      var wd = DAY[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()];
+      return wd + ", " + p.d + " " + MONL[p.mo - 1] + " " + p.y;
+    }
+    function wYear(m) { var p = pd(m.watchedDate); return p ? p.y : (parseInt(m.year, 10) || 0); }
+
+    function venue(m) { return [m.theatre || m.theater || "", m.city].filter(Boolean).join(", "); }
+    function isFmt(m) { return m.format && String(m.format).trim().toUpperCase() !== "2D"; }
+    function price(m) {
+      if (m.price == null || m.price === "") return "";
+      var n = +m.price;
+      if (isNaN(n)) return String(m.price);
+      var d = n % 1 ? 2 : 0;   // 177 -> ₹177, 187.7 -> ₹187.70
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    /* "Re-release · 2005" only when the film is older than the screening */
+    function rrYear(m) {
+      var y = parseInt(m.year, 10);
+      return m.rerelease && y && y < wYear(m) ? y : 0;
+    }
+    function screenLabel(s) { s = String(s); return /^\d+$/.test(s) ? "Screen " + s : s; }
+
+    /* archive entry number: #1 is the first film you watched */
+    var NUM = new Map();
+    ALL.slice().sort(function (a, b) {
+      return String(a.watchedDate || "").localeCompare(String(b.watchedDate || "")) ||
+             String(a.title).localeCompare(String(b.title));
+    }).forEach(function (m, i) { NUM.set(m, i + 1); });
+    function no(m) { var n = NUM.get(m) || 0; return (n < 10 ? "00" : n < 100 ? "0" : "") + n; }
+
+    var PIN = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>';
+
+    window.LABmissing = function (img) {
+      var box = img.parentNode;
+      box.classList.add("is-missing");
+      box.textContent = img.getAttribute("data-title") || "";
+    };
+
+    function poster(m) {
+      var u = posterURL(m);
+      if (!u) return '<span class="poster is-missing">' + esc(m.title) + "</span>";
+      return '<span class="poster"><img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" ' +
+        'data-title="' + esc(m.title) + '" onerror="LABmissing(this)"></span>';
+    }
+    function chips(m) {
+      var c = "";
+      if (m.language) c += '<span class="chip">' + esc(m.language) + "</span>";
+      if (isFmt(m)) c += '<span class="chip chip--gold">' + esc(m.format) + "</span>";
+      if (m.rerelease) c += '<span class="chip chip--gold">Re-release</span>';
+      return '<span class="chips">' + c + "</span>";
+    }
+    function venueLine(m) {
+      var v = venue(m);
+      return v ? '<span class="venue">' + PIN + "<span>" + esc(v) + "</span></span>" : "";
+    }
+    function open(cls, m) {
+      return '<button class="c ' + cls + '" type="button" aria-label="' + esc(m.title) + '">';
+    }
+
+    /* ------------------------------- the five cards ------------------------------- */
+
+    function cardA(m) {
+      return open("ca", m) + poster(m) +
+        '<span class="body">' +
+          '<span class="ca__date">' + esc(dShort(m.watchedDate)) + "</span>" +
+          '<span class="title">' + esc(m.title) + "</span>" +
+          venueLine(m) +
+          chips(m) +
+        "</span></button>";
+    }
+
+    function cardB(m) {
+      var top = m.rerelease
+        ? '<span class="rr">Re-release' + (rrYear(m) ? " · " + rrYear(m) : "") + "</span>"
+        : "<span>Admit one</span>";
+      var f = [["Date", dDots(m.watchedDate)], ["Lang", m.language || "—"], ["Format", m.format || "—"]];
+      if (m.screen) f.push(["Screen", m.screen]);
+      if (m.seat) f.push(["Seat", m.seat]);
+      if (price(m)) f.push(["Price", price(m)]);
+      return open("tk", m) + poster(m) +
+        '<span class="body">' +
+          '<span class="tk__top">' + top + "<span>Nº " + no(m) + "</span></span>" +
+          '<span class="title">' + esc(m.title) + "</span>" +
+          '<span class="tk__venue one-line">' + esc(venue(m)) + "</span>" +
+          '<span class="spacer"></span>' +
+          '<span class="tk__grid">' + f.map(function (x) {
+            return '<span class="tk__f"><span class="tk__k">' + x[0] + '</span><span class="tk__v">' + esc(x[1]) + "</span></span>";
+          }).join("") + "</span>" +
+        "</span></button>";
+    }
+
+    function cardC(m) {
+      var u = posterURL(m);
+      return open("wa", m) +
+        (u ? '<span class="wa__bg" aria-hidden="true" style="background-image:url(\'' + esc(u) + '\')"></span>' : "") +
+        poster(m) +
+        '<span class="body">' +
+          chips(m) +
+          '<span class="title">' + esc(m.title) + "</span>" +
+          '<span class="wa__date">' + esc(dShort(m.watchedDate)) + "</span>" +
+          venueLine(m) +
+        "</span></button>";
+    }
+
+    function cardD(m) {
+      var facts = [];
+      if (m.language) facts.push(m.language);
+      if (isFmt(m)) facts.push(m.format);
+      if (m.rerelease) facts.push(rrYear(m) ? "Re-release of " + rrYear(m) : "Re-release");
+      if (m.screen) facts.push(screenLabel(m.screen));
+      if (m.seat) facts.push("Seat " + m.seat);
+      if (price(m)) facts.push(price(m));
+      return open("lg", m) + poster(m) +
+        '<span class="body">' +
+          '<span class="lg__kicker"><span class="lg__n">Nº ' + no(m) + "</span><span>" + esc(dLong(m.watchedDate)) + "</span></span>" +
+          '<span class="title">' + esc(m.title) + "</span>" +
+          (venue(m) ? '<span class="lg__venue">' + esc(venue(m)) + "</span>" : "") +
+          '<span class="lg__facts">' + facts.map(function (f) {
+            return '<span class="nw">' + esc(f) + "</span>";
+          }).join(' <span class="sep">/</span> ') + "</span>" +
+          (m.note ? '<span class="lg__note">“' + esc(m.note) + "”</span>" : "") +
+        "</span></button>";
+    }
+
+    function cardE(m) {
+      return open("fs", m) +
+        '<span class="fs__frame">' + poster(m) +
+          '<span class="body">' +
+            '<span class="fs__edge">▸ ' + no(m) + " · Absolute Cinema</span>" +
+            '<span class="title">' + esc(m.title) + "</span>" +
+            '<span class="fs__date">' + esc(dShort(m.watchedDate)) + "</span>" +
+            venueLine(m) +
+            chips(m) +
+          "</span>" +
+        "</span></button>";
+    }
+
+    var VARIANTS = [
+      { id: "A", name: "Panel", card: cardA,
+        blurb: "The closest to what you have now. A quiet framed card with the poster on the left, then the date in gold, the title, the venue, and language, format and re-release chips. Three to a row on desktop and one on a phone." },
+      { id: "B", name: "Ticket stub", card: cardB,
+        blurb: "Each film looks like the ticket you held. Punched notches and a perforation separate the poster from the stub. The stub shows the archive number, date, language and format, plus screen, seat and price when you've logged them." },
+      { id: "C", name: "Poster wash", card: cardC,
+        blurb: "The poster bleeds into its own card. Every card takes its colour from the film, so the gallery becomes a wall of colour while the rest of the page stays neutral." },
+      { id: "D", name: "Ledger", card: cardD, wide: true,
+        blurb: "An archive record instead of a card. There's no box, just hairline rows: the entry number and full date on top, the title in large italic, the facts on one line, and your note when there is one. Two to a row on desktop." },
+      { id: "E", name: "Film strip", card: cardE,
+        blurb: "Each film is a frame on a strip of film, with sprocket holes top and bottom and the archive number printed on the edge. The most playful of the five." }
+    ];
+
+    /* a spread of cases: re-release + full ticket details, a note, 4DX, 3D, a plain entry, a long title */
+    var SAMPLE_TITLES = [
+      "Chandramukhi", "The Paradise", "Spider-Man: Brand New Day",
+      "Avengers Endgame: Encore", "Resident Evil", "Journey 2: The Mysterious Island"
+    ];
+    var SAMPLE = SAMPLE_TITLES.map(function (t) {
+      return ALL.filter(function (m) { return m.title === t; })[0];
+    }).filter(Boolean);
+    if (SAMPLE.length < 4) SAMPLE = ALL.slice(0, 6);
+
+    var set = "sample";
+
+    function groups(list) {
+      var by = {};
+      list.forEach(function (m) { var y = wYear(m); (by[y] = by[y] || []).push(m); });
+      return Object.keys(by).map(Number).sort(function (a, b) { return b - a; }).map(function (y) {
+        return { year: y, films: by[y].slice().sort(function (a, b) {
+          return String(b.watchedDate || "").localeCompare(String(a.watchedDate || ""));
+        }) };
+      });
+    }
+
+    function render() {
+      var list = set === "all" ? ALL : SAMPLE;
+      var gs = groups(list);
+      document.getElementById("variants").innerHTML = VARIANTS.map(function (v) {
+        return '<section class="variant" id="v-' + v.id + '" aria-labelledby="h-' + v.id + '">' +
+          '<div class="variant__head"><span class="variant__letter" aria-hidden="true">' + v.id + "</span>" +
+            '<div><h2 id="h-' + v.id + '">' + esc(v.name) + "</h2><p>" + esc(v.blurb) + "</p></div></div>" +
+          gs.map(function (g) {
+            var n = g.films.length + " film" + (g.films.length === 1 ? "" : "s");
+            return '<div class="yg"><div class="yg__head"><span class="yg__num">' + g.year + "</span>" +
+              '<span class="yg__count">' + n + "</span></div>" +
+              '<div class="grid' + (v.wide ? " grid--wide" : "") + '">' + g.films.map(v.card).join("") + "</div></div>";
+          }).join("") +
+        "</section>";
+      }).join("");
+    }
+
+    document.getElementById("jump").innerHTML = VARIANTS.map(function (v) {
+      return '<a href="#v-' + v.id + '"><b>' + v.id + "</b>" + esc(v.name) + "</a>";
+    }).join("");
+    document.getElementById("all-btn").textContent = "Whole archive · " + ALL.length;
+
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        set = b.getAttribute("data-set");
+        document.querySelectorAll(".seg button").forEach(function (o) {
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+        render();
+      });
+    });
+
+    if (!ALL.length) {
+      document.getElementById("variants").innerHTML =
+        '<p style="padding:2rem var(--gutter)">Could not read data/movies.js.</p>';
+      return;
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
