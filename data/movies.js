@@ -41,7 +41,7 @@ window.ACMovies = [
     "price": 328.04,
     "screen": "1",
     "seat": "Q2",
-    "crew": ["Me", "Dinesh", "Chidam"]
+    "crew": ["Me", "Chidam", "Dinesh"]
   },
   {
     "title": "Avengers: Doomsday",
@@ -56,7 +56,7 @@ window.ACMovies = [
     "screen": "2",
     "seat": "G15",
     "note": "MS INFINITY VISION",
-    "crew": ["Me", "Dinesh", "Chidam", "Karthika", "Uma"]
+    "crew": ["Me", "Chidam", "Dinesh", "Karthika", "Uma"]
   },
   {
     "title": "Chandramukhi",
